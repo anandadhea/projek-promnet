@@ -1,9 +1,206 @@
-@import 'tailwindcss';
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+body {
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    background: #F7F8F6;
+    color: #303A35;
+}
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+.login-container {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    padding: 70px 10%;
+    background:
+        radial-gradient(circle at 15% 20%, #315f48 0%, transparent 35%),
+        linear-gradient(135deg, #174D35, #102f22);
+}
+
+.login-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url('/images/logo-kemakom.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 480px;
+    opacity: 0.08;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.login-header {
+    max-width: 550px;
+    color: #F7F8F6;
+    animation: fadeUp 1s ease forwards;
+}
+
+.login-header h1 {
+    font-size: 64px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #F5E94D;
+    margin-bottom: 18px;
+}
+
+.login-header p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #EAF1E9;
+}
+
+.login-form {
+    width: 100%;
+    max-width: 440px;
+    padding: 42px;
+    background: rgba(247, 248, 246, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: fadeUp 1s ease 0.2s both;
+}
+
+.login-form h2 {
+    font-size: 27px;
+    color: #174D35;
+    margin-bottom: 10px;
+}
+
+.login-form > p {
+    color: #777f78;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #303A35;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #D7DED7;
+    border-radius: 10px;
+    outline: none;
+    background: #FFFFFF;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.form-group input:focus {
+    border-color: #174D35;
+    box-shadow: 0 0 0 3px rgba(23, 77, 53, 0.1);
+}
+
+/* Tombol tampilkan password */
+.password-container {
+    position: relative;
+}
+
+.password-container input {
+    padding-right: 110px;
+}
+
+.password-container button {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: #174D35;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Tombol masuk */
+.login-form form > button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #174D35;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.login-form form > button:hover {
+    background: #236344;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(23, 77, 53, 0.2);
+}
+
+/* Pesan kesalahan */
+.login-form .error-message {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #FCE8E6;
+    color: #A52A2A;
+    font-size: 13px;
+}
+
+/* Animasi */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tampilan HP */
+@media (max-width: 768px) {
+    .login-container {
+        flex-direction: column;
+        justify-content: center;
+        padding: 40px 20px;
+        gap: 35px;
+    }
+
+    .login-header {
+        text-align: center;
+    }
+
+    .login-header h1 {
+        font-size: 44px;
+    }
+
+    .login-header p {
+        font-size: 13px;
+    }
+
+    .login-form {
+        padding: 30px 24px;
+    }
+
+    .login-container::before {
+        background-size: 300px;
+    }
 }
