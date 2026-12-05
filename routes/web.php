@@ -1,7 +1,15 @@
-<?php
+Route::get('/loginmahasiswa', function() {
+    return view('auth.mahasiswa');
+});
 
-use Illuminate\Support\Facades\Route;
+Route::get('/login/dosen-pa', function() {
+    return view('auth.dosen-pa');
+});
 
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/login/admin', function () {
+    return view('auth.admin');
+});
+
+Route::get('/login/prodi', function () {
+    return view('auth.prodi');
 });
