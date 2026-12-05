@@ -1,15 +1,8 @@
-Route::get('/loginmahasiswa', function() {
-    return view('auth.mahasiswa');
-});
+<?php
 
-Route::get('/login/dosen-pa', function() {
-    return view('auth.dosen-pa');
-});
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
 
-Route::get('/login/admin', function () {
-    return view('auth.admin');
-});
+Route::get('/login', [AuthController::class, 'showlogin'])->name('login');
 
-Route::get('/login/prodi', function () {
-    return view('auth.prodi');
-});
+Route::post('/login', [AuthController::class, 'login'])->name('login.process');
