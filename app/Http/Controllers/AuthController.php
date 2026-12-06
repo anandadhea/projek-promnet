@@ -35,7 +35,7 @@ class AuthController extends Controller
             if ($user->role == 'mahasiswa') {
                 return redirect('/mahasiswa/dashboard');
 
-            } elseif ($user->role == 'dosen_pa') {
+            } elseif ($user->role == 'dosen-pa') {
                 return redirect('/dosen-pa/dashboard');
 
             } elseif ($user->role == 'admin') {

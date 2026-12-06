@@ -1,37 +1,78 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AktivitasController;
 
 Route::get('/login', [AuthController::class, 'showlogin'])->name('login');
 
 Route::post('/login', [AuthController::class, 'login'])->name('login.process');
 
-//dashboard mahasiswa
+// Logout
+Route::post('/logout', function (Request $request) {
+    Auth::logout();
+
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return redirect('/login');
+})->name('logout');
+
 Route::middleware(['auth', 'role:mahasiswa'])->group(function() {
+
     Route::get('/mahasiswa/dashboard', function() {
-        return view('auth.mahasiswa');
-    });
+        return view('mahasiswa.mahasiswa');
+    })->name('mahasiswa.dashboard');
+
+    // Profil mahasiswa
+    Route::get('/mahasiswa/profil', function() {
+        return view('mahasiswa.profil-mahasiswa');
+    })->name('mahasiswa.profil');
+
+    // Fitur aktivitas mahasiswa
+    Route::get('/mahasiswa/aktivitas', [AktivitasController::class, 'index'])
+        ->name('mahasiswa.aktivitas.index');
+
+    Route::get('/mahasiswa/aktivitas/tambah', [AktivitasController::class, 'create'])
+        ->name('mahasiswa.aktivitas.create');
+
+    Route::post('/mahasiswa/aktivitas', [AktivitasController::class, 'store'])
+        ->name('mahasiswa.aktivitas.store');
+
+    Route::get('/mahasiswa/aktivitas/{id}', [AktivitasController::class, 'show'])
+        ->name('mahasiswa.aktivitas.show');
+
+    Route::get('/mahasiswa/aktivitas/{id}/edit', [AktivitasController::class, 'edit'])
+        ->name('mahasiswa.aktivitas.edit');
+
+    Route::put('/mahasiswa/aktivitas/{id}', [AktivitasController::class, 'update'])
+        ->name('mahasiswa.aktivitas.update');
+
+    Route::delete('/mahasiswa/aktivitas/{id}', [AktivitasController::class, 'destroy'])
+        ->name('mahasiswa.aktivitas.destroy');
 });
 
-//dashboard dosen pa
+// Dashboard dosen PA
 Route::middleware(['auth', 'role:dosen-pa'])->group(function() {
     Route::get('/dosen-pa/dashboard', function() {
         return view('auth.dosen-pa');
-    });
+    })->name('dosen-pa.dashboard');
 });
 
-//dashboard admin
-Route::middleware(['auth', 'role:admin'])->group (function() {
+// Dashboard admin
+Route::middleware(['auth', 'role:admin'])->group(function() {
     Route::get('/admin/dashboard', function() {
         return view('auth.admin');
-    });
+    })->name('admin.dashboard');
 });
 
-//dashboard prodi
+// Dashboard prodi
 Route::middleware(['auth', 'role:prodi'])->group(function() {
     Route::get('/prodi/dashboard', function() {
         return view('auth.prodi');
-    });
+    })->name('prodi.dashboard');
 });
+
 

@@ -12,6 +12,8 @@
 <body>
 
     <div class="login-container">
+        <div class="circuit-decoration circuit-left"></div>
+        <div class="circuit-decoration circuit-right"></div>
 
         <div class="login-header">
 
