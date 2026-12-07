@@ -43,9 +43,14 @@
                     Aktivitas Mahasiswa
                 </a>
 
-                <a href="#portofolio" class="menu-link">
+                <a href="{{ route('mahasiswa.portofolio.index') }}" class="menu-link {{ request()->routeIs('mahasiswa.portofolio.*') ? 'active' : '' }}">
                     <span>🎓</span>
                     Portofolio
+                </a>
+
+                <a href="{{ route('mahasiswa.prestasi.index') }}" class="menu-link {{ request()->routeIs('mahasiswa.prestasi.*') ? 'active' : '' }}">
+                    <span>🏆</span>
+                    Prestasi Saya
                 </a>
 
             </nav>
@@ -111,16 +116,22 @@
 
                 </div>
 
+               
                 @if(session('success'))
-                    <div class="success-popup" id="successPopup">
-                        <div class="success-popup-icon">✓</div>
+                    <div class="success-overlay" id="successOverlay">
 
-                        <h3>Aktivitas berhasil ditambahkan!</h3>
+                        <div class="success-popup">
 
-                        <p>{{ session('success') }}</p>
-                       
+                            <div class="success-popup-icon">✓</div>
+
+                                <h3>Berhasil!</h3>
+
+                                    <p>{{ session('success') }}</p>
+
+                         </div>
+
                     </div>
-                @endif
+            @endif
 
                 <div class="activity-summary">
 
@@ -218,9 +229,7 @@
                                                         Edit
                                                     </a>
 
-                                                    <form action="{{ route('mahasiswa.aktivitas.destroy', $item->id) }}"
-                                                          method="POST"
-                                                          onsubmit="return confirm('Yakin ingin menghapus aktivitas ini?')">
+                                                    <form action="{{ route('mahasiswa.aktivitas.destroy', $item->id) }}" method="POST" class="delete-form" data-activity-name="{{ $item->nama_aktivitas }}">
 
                                                         @csrf
                                                         @method('DELETE')
@@ -270,20 +279,94 @@
 
     </div>
 
-    <script>
-        const popup = document.getElementById('successPopup');
+    <div class="delete-modal-overlay" id="deleteModal">
+        <div class="delete-modal">
 
-        if (popup) {
-            setTimeout(() => {
-                popup.style.animation = 'popupHide 0.3s ease forwards';
+            <div class="delete-modal-icon">!</div>
 
-                setTimeout(() => {
-                    popup.remove();
-                }, 300);
-            }, 2500);
+            <h3>Hapus Aktivitas?</h3>
+
+                <p>
+                 Apakah kamu yakin ingin menghapus aktivitas
+                    <strong id="deleteActivityName"></strong>?
+                    Data yang sudah dihapus tidak dapat dikembalikan.
+                </p>
+
+            <div class="delete-modal-actions">
+                <button type="button" class="btn-delete-cancel" id="cancelDelete">
+                    Batal
+                </button>
+
+                <button type="button" class="btn-delete-confirm" id="confirmDelete">
+                    Ya, Hapus
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+   
+   <script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+
+    const overlay = document.getElementById('successOverlay');
+
+    if (overlay) {
+        setTimeout(function () {
+            overlay.style.transition = 'opacity 0.3s ease';
+            overlay.style.opacity = '0';
+
+            setTimeout(function () {
+                overlay.remove();
+            }, 300);
+
+        }, 2500);
+    }
+
+    const deleteModal = document.getElementById('deleteModal');
+    const deleteActivityName = document.getElementById('deleteActivityName');
+    const cancelDelete = document.getElementById('cancelDelete');
+    const confirmDelete = document.getElementById('confirmDelete');
+
+    let selectedForm = null;
+
+    document.querySelectorAll('.delete-form').forEach(function (form) {
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            selectedForm = form;
+
+            deleteActivityName.textContent = form.dataset.activityName;
+
+            deleteModal.classList.add('active');
+        });
+
+    });
+
+    cancelDelete.addEventListener('click', function () {
+        deleteModal.classList.remove('active');
+        selectedForm = null;
+    });
+
+    confirmDelete.addEventListener('click', function () {
+        if (selectedForm) {
+            selectedForm.submit();
         }
-    </script>
+    });
+
+    deleteModal.addEventListener('click', function (event) {
+        if (event.target === deleteModal) {
+            deleteModal.classList.remove('active');
+            selectedForm = null;
+        }
+    });
+
+});
+</script>
 
 </body>
 </html>
+
 

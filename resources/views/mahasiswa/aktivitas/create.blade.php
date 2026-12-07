@@ -13,7 +13,7 @@
         <aside class="sidebar">
 
             <div class="sidebar-brand">
-                <img src="" alt="{{ asset('images/logo-kemakom.png') }}" alt="Logo-Kemakom">
+                <img src="{{ asset('images/logo-kemakom.png') }}" alt="Logo Kemakom">
 
                 <div>
                     <h1>SIMAP</h1>
@@ -39,10 +39,16 @@
                     Aktivitas Mahasiswa
                 </a>
 
-                <a href="#portofolio" class="menu-link">
+                <a href="{{ route('mahasiswa.portofolio.index') }}" class="menu-link {{ request()->routeIs('mahasiswa.portofolio.*') ? 'active' : '' }}">
                     <span>🎓</span>
                     Portofolio
                 </a>
+
+                <a href="{{ route('mahasiswa.prestasi.index') }}" class="menu-link {{ request()->routeIs('mahasiswa.prestasi.*') ? 'active' : '' }}">
+                    <span>🏆</span>
+                    Prestasi Saya
+                </a>
+
             </nav>
 
             <div class="sidebar-bottom">
@@ -120,12 +126,12 @@
                     @csrf
 
                     <div class="activity-form-group">
-                        <label for="nama_aktivitas">Nama Aktivitas *</label>
+                        <label for="nama_aktivitas">Nama Aktivitas </label>
                         <input type="text" id="nama_aktivitas" name="nama_aktivitas" value="{{ old('nama_aktivitas') }}" placeholder="Contoh: Seminar Nasional Teknologi" required>
                     </div>
 
                     <div class="activity-form-group">
-                        <label for="kategori">Kategori Aktivitas *</label>
+                        <label for="kategori">Kategori Aktivitas </label>
                         <select id="kategori" name="kategori" required>
                             <option value="">Pilih Kategori</option>
                             @foreach (['Akademik', 'Organisasi', 'Kepanitiaan', 'Kompetisi', 'Pengabdian', 'Lainnya'] as $kategori)
@@ -151,7 +157,7 @@
                     </div>
 
                     <div class="activity-form-group">
-                        <label for="tanggal_mulai">Tanggal Mulai *</label>
+                        <label for="tanggal_mulai">Tanggal Mulai </label>
                         <input type="date" id="tanggal_mulai" name="tanggal_mulai" value="{{ old('tanggal_mulai') }}" required>
                     </div>
 

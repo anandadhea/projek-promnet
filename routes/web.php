@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AktivitasController;
+use App\Http\Controllers\PrestasiController;
+use App\Http\Controllers\PortofolioController;
 
 Route::get('/login', [AuthController::class, 'showlogin'])->name('login');
 
@@ -52,6 +54,32 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function() {
 
     Route::delete('/mahasiswa/aktivitas/{id}', [AktivitasController::class, 'destroy'])
         ->name('mahasiswa.aktivitas.destroy');
+
+    
+    Route::get('/mahasiswa/prestasi', [PrestasiController::class, 'index'])
+        ->name('mahasiswa.prestasi.index');
+
+    Route::get('/mahasiswa/prestasi/tambah', [PrestasiController::class, 'create'])
+        ->name('mahasiswa.prestasi.create');
+
+    Route::post('/mahasiswa/prestasi', [PrestasiController::class, 'store'])
+        ->name('mahasiswa.prestasi.store');
+
+    Route::get('/mahasiswa/prestasi/{id}', [PrestasiController::class, 'show'])
+        ->name('mahasiswa.prestasi.show');
+
+    Route::get('/mahasiswa/prestasi/{id}/edit', [PrestasiController::class, 'edit'])
+        ->name('mahasiswa.prestasi.edit');
+
+    Route::put('/mahasiswa/prestasi/{id}', [PrestasiController::class, 'update'])
+        ->name('mahasiswa.prestasi.update');
+
+    Route::delete('/mahasiswa/prestasi/{id}', [PrestasiController::class, 'destroy'])
+        ->name('mahasiswa.prestasi.destroy');
+
+    Route::get('/mahasiswa/portofolio', [PortofolioController::class, 'index'])
+        ->name('mahasiswa.portofolio.index');
+
 });
 
 // Dashboard dosen PA
