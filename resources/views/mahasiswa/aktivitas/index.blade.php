@@ -112,8 +112,13 @@
                 </div>
 
                 @if(session('success'))
-                    <div class="alert-success">
-                        {{ session('success') }}
+                    <div class="success-popup" id="successPopup">
+                        <div class="success-popup-icon">✓</div>
+
+                        <h3>Aktivitas berhasil ditambahkan!</h3>
+
+                        <p>{{ session('success') }}</p>
+                       
                     </div>
                 @endif
 
@@ -264,6 +269,20 @@
         </main>
 
     </div>
+
+    <script>
+        const popup = document.getElementById('successPopup');
+
+        if (popup) {
+            setTimeout(() => {
+                popup.style.animation = 'popupHide 0.3s ease forwards';
+
+                setTimeout(() => {
+                    popup.remove();
+                }, 300);
+            }, 2500);
+        }
+    </script>
 
 </body>
 </html>
