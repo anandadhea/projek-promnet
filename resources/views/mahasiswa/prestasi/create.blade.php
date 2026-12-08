@@ -12,7 +12,7 @@
 
 <body>
 
-    <div class="dashboard">
+    <div class="dashboard-container">
 
         <aside class="sidebar">
 
@@ -54,6 +54,12 @@
                     <span>🎓</span>
                     Portofolio
                 </a>
+
+                <a href="{{ route('mahasiswa.catatan.index') }}">
+                    <span>📋</span>
+                 Catatan Bimbingan
+                </a>
+
 
             </nav>
 

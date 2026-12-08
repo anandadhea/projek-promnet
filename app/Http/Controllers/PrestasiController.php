@@ -56,7 +56,7 @@ class PrestasiController extends Controller
     }
 
     // Menampilkan detail prestasi
-    public function show($id)
+    public function show(int $id)
     {
         $prestasi = Prestasi::where('user_id', Auth::id())
             ->findOrFail($id);
@@ -65,7 +65,7 @@ class PrestasiController extends Controller
     }
 
     // Menampilkan halaman edit prestasi
-    public function edit($id)
+    public function edit(int $id)
     {
         $prestasi = Prestasi::where('user_id', Auth::id())
             ->findOrFail($id);
@@ -74,7 +74,7 @@ class PrestasiController extends Controller
     }
 
     // Memperbarui data prestasi
-    public function update(Request $request, $id)
+    public function update(Request $request, int $id)
     {
         $prestasi = Prestasi::where('user_id', Auth::id())
             ->findOrFail($id);
@@ -111,7 +111,7 @@ class PrestasiController extends Controller
     }
 
     // Menghapus data prestasi
-    public function destroy($id)
+    public function destroy(int $id)
     {
         $prestasi = Prestasi::where('user_id', Auth::id())
             ->findOrFail($id);

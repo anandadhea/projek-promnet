@@ -9,9 +9,8 @@
     @vite(['resources/css/mahasiswa.css', 'resources/js/app.js'])
 </head>
 <body>
-    <div class="dashboard">
+    <div class="dashboard-container">
 
-        <!-- SIDEBAR -->
         <aside class="sidebar">
 
             <div class="sidebar-brand">
@@ -41,10 +40,21 @@
                     Aktivitas Mahasiswa
                 </a>
 
-                <a href="#portofolio" class="menu-link">
+                 <a href="{{ route('mahasiswa.prestasi.index') }}" class="menu-link">
+                    <span>🏆</span>
+                    Prestasi Saya
+                </a>
+
+                <a href="{{ route('mahasiswa.portofolio.index') }}" class="menu-link">
                     <span>🎓</span>
                     Portofolio
                 </a>
+
+                 <a href="{{ route('mahasiswa.catatan.index') }}" class="menu-link">
+                    <span>📋</span>
+                    Catatan Bimbingan
+                </a>
+
             </nav>
 
             <div class="sidebar-bottom">

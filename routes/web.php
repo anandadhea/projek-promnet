@@ -7,6 +7,9 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AktivitasController;
 use App\Http\Controllers\PrestasiController;
 use App\Http\Controllers\PortofolioController;
+use App\Http\Controllers\DosenPaController;
+use App\Http\Controllers\CatatanBimbinganController;
+use App\Http\Controllers\MahasiswaCatatanController;
 
 Route::get('/login', [AuthController::class, 'showlogin'])->name('login');
 
@@ -80,13 +83,37 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function() {
     Route::get('/mahasiswa/portofolio', [PortofolioController::class, 'index'])
         ->name('mahasiswa.portofolio.index');
 
+    Route::get('/mahasiswa/catatan-bimbingan', [MahasiswaCatatanController::class, 'index'])
+        ->name('mahasiswa.catatan.index');
+
 });
 
 // Dashboard dosen PA
 Route::middleware(['auth', 'role:dosen-pa'])->group(function() {
-    Route::get('/dosen-pa/dashboard', function() {
-        return view('auth.dosen-pa');
-    })->name('dosen-pa.dashboard');
+    Route::get('/dosen-pa/dashboard', [DosenPaController::class, 'index'])
+        ->name('dosen-pa.dashboard');
+
+    //verfikasi aktivitas mahasiswa
+    Route::patch('/dosen-pa/aktivitas/{id}/verifikasi', [DosenPaController::class, 'verifikasi'])
+        ->name('dosen-pa.aktivitas.verifikasi');
+
+    Route::get('/dosen-pa/catatan', [CatatanBimbinganController::class, 'index'])
+        ->name('dosen-pa.catatan.index');
+
+    Route::get('/dosen-pa/catatan/tambah', [CatatanBimbinganController::class, 'create'])
+        ->name('dosen-pa.catatan.create');
+
+    Route::post('/dosen-pa/catatan', [CatatanBimbinganController::class, 'store'])
+        ->name('dosen-pa.catatan.store');
+
+    Route::get('/dosen-pa/catatan/{id}/edit', [CatatanBimbinganController::class, 'edit'])
+        ->name('dosen-pa.catatan.edit');
+
+    Route::put('/dosen-pa/catatan/{id}', [CatatanBimbinganController::class, 'update'])
+        ->name('dosen-pa.catatan.update');
+
+    Route::delete('/dosen-pa/catatan/{id}', [CatatanBimbinganController::class, 'destroy'])
+        ->name('dosen-pa.catatan.destroy');
 });
 
 // Dashboard admin

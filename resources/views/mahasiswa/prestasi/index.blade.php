@@ -9,7 +9,7 @@
 </head>
 <body>
 
-<div class="dashboard">
+<div class="dashboard-container">
 
     <aside class="sidebar">
 
@@ -40,8 +40,7 @@
                 Aktivitas Mahasiswa
             </a>
 
-            <a href="{{ route('mahasiswa.prestasi.index') }}"
-               class="menu-link active">
+            <a href="{{ route('mahasiswa.prestasi.index') }}" class="menu-link active">
                 <span>🏆</span>
                 Prestasi Saya
             </a>
@@ -50,6 +49,12 @@
                 <span>🎓</span>
                 Portofolio
             </a>
+
+            <a href="{{ route('mahasiswa.catatan.index') }}" class="menu-link">
+                <span>📋</span>
+                 Catatan Bimbingan
+            </a>
+
 
             <div class="menu-logout">
                 <form action="{{ route('logout') }}" method="POST">

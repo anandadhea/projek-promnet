@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Akun Mahasiswa',
                 'password' => 'simap123',
                 'role' => 'mahasiswa',
+                'dosen_pa_id' => User::where('email', 'dosen@simap.test')->value('id'),
             ]
         );
         

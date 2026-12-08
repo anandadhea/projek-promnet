@@ -11,7 +11,7 @@
 </head>
 <body>
 
-    <div class="dashboard">
+    <div class="dashboard-container">
 
         <aside class="sidebar">
 
@@ -43,9 +43,19 @@
                     Aktivitas Mahasiswa
                 </a>
 
-                <a href="#portofolio" class="menu-link">
+                 <a href="{{ route('mahasiswa.prestasi.index') }}" class="menu-link">
+                    <span>🏆</span>
+                    Prestasi Saya
+                </a>
+
+                <a href="{{ route('mahasiswa.portofolio.index') }}" class="menu-link">
                     <span>🎓</span>
                     Portofolio
+                </a>
+
+                 <a href="{{ route('mahasiswa.catatan.index') }}" class="menu-link">
+                    <span>📋</span>
+                    Catatan Bimbingan
                 </a>
 
             </nav>

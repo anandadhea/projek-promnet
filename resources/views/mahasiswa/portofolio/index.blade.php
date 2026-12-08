@@ -9,7 +9,7 @@
 </head>
 <body>
 
-<div class="dashboard">
+<div class="dashboard-container">
 
     <aside class="sidebar">
 
@@ -50,6 +50,11 @@
                class="menu-link active">
                 <span>🎓</span>
                 Portofolio
+            </a>
+
+            <a href="{{ route('mahasiswa.catatan.index') }}" class="menu-link">
+                <span>📋</span>
+                 Catatan Bimbingan
             </a>
 
         </nav>
@@ -93,7 +98,6 @@
 
         <section class="page-content">
 
-            <!-- HEADER PORTOFOLIO -->
             <div class="portfolio-hero">
 
                 <div class="portfolio-hero-content">
@@ -117,7 +121,6 @@
 
             </div>
 
-            <!-- IDENTITAS MAHASISWA -->
             <div class="portfolio-profile">
 
                 <div class="portfolio-avatar">
@@ -243,7 +246,6 @@
 
             </div>
 
-            <!-- DAFTAR PRESTASI -->
             <div class="portfolio-section">
 
                 <div class="portfolio-section-heading">

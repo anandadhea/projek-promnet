@@ -10,7 +10,7 @@
 </head>
 <body>
 
-<div class="dashboard">
+<div class="dashboard-container">
 
     <aside class="sidebar">
 
@@ -50,6 +50,11 @@
             <a href="{{ route('mahasiswa.prestasi.index') }}" class="menu-link {{ request()->routeIs('mahasiswa.prestasi.*') ? 'active' : '' }}">
                 <span>🏆</span>
                 Prestasi Saya
+            </a>
+
+             <a href="{{ route('mahasiswa.catatan.index') }}">
+                <span>📋</span>
+                 Catatan Bimbingan
             </a>
 
         </nav>

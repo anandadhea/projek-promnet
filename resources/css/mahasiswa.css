@@ -34,7 +34,7 @@ button {
 }
 
 
-.dashboard {
+.dashboard-container {
     display: flex;
     min-height: 100vh;
     background: var(--sage-green);
@@ -52,6 +52,32 @@ button {
     color: var(--off-white);
 
     animation: sidebarMasuk 0.7s ease both;
+}
+
+.sidebar-logo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 125px;
+    padding: 22px 20px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #174D35, #123D2B);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.sidebar-logo img {
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.sidebar-logo h2 {
+    color: #F7F8F6;
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
 }
 
 .sidebar-brand {
@@ -144,8 +170,6 @@ button {
     line-height: 1.5;
 }
 
-/* MENU SIDEBAR */
-
 .sidebar-menu {
     padding: 28px 16px;
 }
@@ -194,7 +218,6 @@ button {
     color: var(--deep-green);
 }
 
-/* MENU BAWAH */
 
 .sidebar-bottom {
     margin-top: auto;
@@ -1018,8 +1041,6 @@ button {
     }
 }
 
-
-/* PEMBUKA HALAMAN AKTIVITAS */
 
 .activity-heading {
     display: flex;
@@ -2317,3 +2338,305 @@ button {
     }
 }
 
+.welcome-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 185px;
+    padding: 30px 35px;
+    margin-bottom: 27px;
+    overflow: hidden;
+    border: 1px solid rgba(245, 233, 77, .2);
+    border-radius: 18px;
+    background: linear-gradient(115deg, #174D35, #286344);
+    box-shadow: 0 8px 22px rgba(23, 77, 53, .13);
+}
+
+.welcome-section > div:first-child {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+.welcome-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #F5E94D;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.welcome-section h1 {
+    margin-bottom: 10px;
+    color: #F7F8F6;
+    font-size: 25px;
+    font-weight: 750;
+}
+
+.welcome-section p {
+    color: #DCE9DC;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.welcome-section .welcome-decoration {
+    right: 65px;
+}
+
+.content-section {
+    position: relative;
+    z-index: 1;
+    padding: 26px;
+    border: 1px solid #C4D5C5;
+    border-radius: 17px;
+    background: #DCE9DC;
+    box-shadow: 0 5px 18px rgba(23, 77, 53, .06);
+    animation: kontenMasuk .6s ease both;
+}
+
+.content-section .section-heading {
+    margin-bottom: 23px;
+}
+
+.section-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #557A55;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.content-section .section-heading h2 {
+    margin-bottom: 7px;
+    color: #174D35;
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.content-section .section-heading p {
+    color: #69796E;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #DCE7DC;
+    border-radius: 12px;
+    background: #F7F8F6;
+}
+
+.table-container table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.table-container th {
+    padding: 16px;
+    background: #174D35;
+    color: #F5E94D;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    letter-spacing: .4px;
+}
+
+.table-container td {
+    padding: 17px 16px;
+    border-bottom: 1px solid #E3EAE2;
+    color: #4D5B51;
+    font-size: 12px;
+    line-height: 1.7;
+    vertical-align: middle;
+}
+
+.table-container tbody tr {
+    transition: background .25s ease;
+}
+
+.table-container tbody tr:hover {
+    background: #EAF1E9;
+}
+
+.table-container tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-container .empty-data {
+    padding: 35px 20px;
+    color: #69796E;
+    text-align: center;
+    font-size: 12px;
+}
+
+.prestasi-page {
+    position: relative;
+    z-index: 1;
+    animation: kontenMasuk .6s ease both;
+}
+
+.prestasi-page .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.prestasi-page .section-heading h2 {
+    color: #174D35;
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.prestasi-page .section-heading p {
+    color: #69796E;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.prestasi-page .table-container {
+    margin-top: 20px;
+}
+
+.prestasi-page .prestasi-card,
+.prestasi-page .prestasi-form,
+.prestasi-page .prestasi-detail {
+    padding: 25px;
+    margin-bottom: 22px;
+    border: 1px solid #C4D5C5;
+    border-radius: 16px;
+    background: #F7F8F6;
+    box-shadow: 0 5px 17px rgba(23, 77, 53, .05);
+}
+
+.prestasi-page .prestasi-form label {
+    display: block;
+    margin-bottom: 9px;
+    color: #174D35;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.prestasi-page .prestasi-form input,
+.prestasi-page .prestasi-form select,
+.prestasi-page .prestasi-form textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #C4D5C5;
+    border-radius: 9px;
+    outline: none;
+    background: #F7F8F6;
+    color: #303A35;
+    font-family: inherit;
+    font-size: 12px;
+    transition: .25s ease;
+}
+
+.prestasi-page .prestasi-form input:focus,
+.prestasi-page .prestasi-form select:focus,
+.prestasi-page .prestasi-form textarea:focus {
+    border-color: #174D35;
+    box-shadow: 0 0 0 3px rgba(23, 77, 53, .09);
+    background: white;
+}
+
+.prestasi-page .prestasi-form textarea {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.prestasi-page .status-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #F5F0D2;
+    color: #897A27;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.prestasi-page .status-badge.terverifikasi {
+    background: #DCEDE0;
+    color: #24633D;
+}
+
+
+@media (max-width: 700px) {
+    .welcome-section {
+        min-height: 160px;
+        padding: 23px 20px;
+    }
+
+    .welcome-section h1 {
+        font-size: 20px;
+    }
+
+    .welcome-section .welcome-decoration {
+        right: -35px;
+        opacity: .3;
+    }
+
+    .content-section {
+        padding: 18px;
+    }
+
+    .prestasi-page .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .prestasi-page .prestasi-card,
+    .prestasi-page .prestasi-form,
+    .prestasi-page .prestasi-detail {
+        padding: 19px;
+    }
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 7px;
+    padding: 14px;
+}
+
+.menu-link {
+    width: 100%;
+    flex: none;
+    justify-content: flex-start;
+    gap: 13px;
+    padding: 11px 14px;
+    margin: 0;
+    font-size: 11px;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar-brand img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.sidebar-brand div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sidebar-brand h2,
+.sidebar-brand p {
+    margin: 0;
+}
