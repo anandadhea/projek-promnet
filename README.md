@@ -34,14 +34,6 @@ Melalui SIMAP, mahasiswa dapat mendokumentasikan berbagai aktivitas dan prestasi
 - Mengakses informasi mahasiswa sebagai bahan pendukung evaluasi program studi.
 - Memanfaatkan data aktivitas dan prestasi untuk mendukung kebutuhan pendataan serta akreditasi program studi.
 
-## Teknologi yang Digunakan
-
-- **Framework:** Laravel
-- **Bahasa Pemrograman:** PHP
-- **Database:** MySQL
-- **Frontend:** HTML, CSS, JavaScript
-- **Development Environment:** Laragon
-
 ## Tujuan Pengembangan
 
 SIMAP dikembangkan sebagai sarana pendataan aktivitas dan prestasi mahasiswa secara terstruktur serta membantu Dosen PA dalam memantau perkembangan mahasiswa bimbingannya.
