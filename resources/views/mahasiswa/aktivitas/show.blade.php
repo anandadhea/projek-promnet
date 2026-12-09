@@ -52,7 +52,7 @@
                 Prestasi Saya
             </a>
 
-             <a href="{{ route('mahasiswa.catatan.index') }}">
+             <a href="{{ route('mahasiswa.catatan.index') }}" class="menu-link">
                 <span>📋</span>
                  Catatan Bimbingan
             </a>
@@ -156,6 +156,13 @@
                             </span>
                         </strong>
                     </div>
+
+                    @if($aktivitas->status === 'ditolak' && $aktivitas->alasan_penolakan)
+                        <div class="activity-detail-item full-width">
+                            <span>Alasan Penolakan</span>
+                                <p>{{ $aktivitas->alasan_penolakan }}</p>
+                        </div>
+                    @endif
 
                     <div class="activity-detail-item full-width">
                         <span>Deskripsi Aktivitas</span>

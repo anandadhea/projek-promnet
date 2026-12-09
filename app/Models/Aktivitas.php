@@ -21,7 +21,8 @@ class Aktivitas extends Model
         'tanggal_selesai',
         'deskripsi',
         'bukti',
-        'status'
+        'status',
+        'alasan_penolakan'
     ];
 
     public function mahasiswa()

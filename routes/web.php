@@ -114,6 +114,38 @@ Route::middleware(['auth', 'role:dosen-pa'])->group(function() {
 
     Route::delete('/dosen-pa/catatan/{id}', [CatatanBimbinganController::class, 'destroy'])
         ->name('dosen-pa.catatan.destroy');
+
+    //daftar mahasiswa bimbingan
+    Route::get('/dosen-pa/mahasiswa', [DosenPaController::class, 'mahasiswa'])
+        ->name('dosen-pa.mahasiswa.index');
+
+    //monitoring aktivitas mahasiswa
+    Route::get('/dosen-pa/monitoring', [DosenPaController::class, 'monitoring'])
+        ->name('dosen-pa.monitoring.index');
+
+    //detail aktiivtas mahasiswa
+    Route::get('/dosen-pa/monitoring/{id}', [DosenPaController::class, 'detailAktivitas'])
+        ->name('dosen-pa.monitoring.detail');
+
+    Route::get('/dosen-pa/verifikasi', [DosenPaController::class, 'halamanVerifikasi'])
+        ->name('dosen-pa.verifikasi.index');
+
+    Route::patch('/dosen-pa/aktivitas/{id}/tolak', [DosenPaController::class, 'tolakAktivitas'])
+        ->name('dosen-pa.aktivitas.tolak');
+
+    //monitoring prestasi 
+    Route::get('/dosen-pa/prestasi', [DosenPaController::class, 'monitoringPrestasi'])
+        ->name('dosen-pa.prestasi.index');
+
+    Route::get('/dosen-pa/prestasi/{id}', [DosenPaController::class, 'detailPrestasi'])
+        ->name('dosen-pa.prestasi.detail');
+
+    //verifikasi dan penolakan prestasi
+    Route::patch('/dosen-pa/prestasi/{id}/verifikasi', [DosenPaController::class, 'verifikasiPrestasi'])
+        ->name('dosen-pa.prestasi.verifikasi');
+
+    Route::patch('/dosen-pa/prestasi/{id}/tolak', [DosenPaController::class, 'tolakPrestasi'])
+        ->name('dosen-pa.prestasi.tolak');
 });
 
 // Dashboard admin

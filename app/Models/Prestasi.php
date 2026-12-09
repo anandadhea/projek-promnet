@@ -21,7 +21,8 @@ class Prestasi extends Model
         'tanggal',
         'deskripsi',
         'bukti',
-        'status'
+        'status',
+        'alasan_penolakan'
     ];
 
     public function mahasiswa()

@@ -20,9 +20,10 @@
 
         <nav class="sidebar-menu">
             <a href="{{ route('dosen-pa.dashboard') }}" class="active">🏡 Dashboard</a>
-            <a href="#mahasiswa">👥 Mahasiswa Bimbingan</a>
-            <a href="#aktivitas">📚 Monitoring Aktivitas</a>
-            <a href="#verifikasi">📝 Verifikasi Aktivitas</a>
+            <a href="{{ route('dosen-pa.mahasiswa.index') }}">👥 Mahasiswa Bimbingan</a>
+            <a href="{{ route('dosen-pa.monitoring.index') }}">📚 Monitoring Aktivitas</a>
+            <a href="{{ route('dosen-pa.prestasi.index') }}">🏆 Monitoring Prestasi</a>
+            <a href="{{ route('dosen-pa.verifikasi.index') }}">📝 Verifikasi Aktivitas</a>
             <a href="{{ route('dosen-pa.catatan.index') }}">📋 Catatan Bimbingan</a>
             
             <form action="{{ route('logout') }}" method="POST">
@@ -31,7 +32,7 @@
                     ↪️ Keluar
                 </button>
             </form>
-            
+
         </nav>
 
         <div class="sidebar-footer">
@@ -120,7 +121,6 @@
 
         </section>
 
-        <!-- MAHASISWA BIMBINGAN -->
         <section class="content-section" id="mahasiswa">
 
             <div class="section-heading">
@@ -251,15 +251,18 @@
                                     <span class="status-badge">Menunggu</span>
                                 </td>
                                 <td>
-                                    <form action="{{ route('dosen-pa.aktivitas.verifikasi', $aktivitas->id) }}"
-                                          method="POST">
-                                        @csrf
-                                        @method('PATCH')
+                                    <div class="activity-actions">
+                                        <a href="{{ route('dosen-pa.monitoring.detail', $aktivitas->id) }}">Lihat Detail</a>
+                                        <form action="{{ route('dosen-pa.aktivitas.verifikasi', $aktivitas->id) }}" method="POST">
+                                            @csrf
+                                            @method('PATCH')
 
-                                        <button type="submit" class="btn-verifikasi">
-                                            ✓ Verifikasi
-                                        </button>
-                                    </form>
+                                            <button type="submit" class="btn-verifikasi">
+                                                ✓ Verifikasi
+                                            </button>
+                                        </form>
+                                    </div>
+
                                 </td>
                             </tr>
                         @empty

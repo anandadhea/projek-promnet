@@ -41,4 +41,14 @@ class User extends Authenticatable
     public function mahasiswaBimbingan(): HasMany {
         return $this->hasMany(User::class, 'dosen_pa_id');
     }
+
+    //relasi mahasiswa dengan aktivitas
+    public function aktivitas(): HasMany {
+        return $this->hasMany(Aktivitas::class, 'user_id');
+    }
+
+    //relasi mahasiswa dengan prestasi
+    public function prestasi(): HasMany {
+        return $this->hasMany(Prestasi::class, 'user_id');
+    }
 }

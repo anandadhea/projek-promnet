@@ -1005,3 +1005,176 @@ tbody tr:hover {
     color: #F5E94D;
     transform: translateX(4px);
 }
+
+.detail-aktivitas {
+    color: #303A35;
+}
+
+.detail-aktivitas h3 {
+    color: #174D35;
+}
+
+.detail-aktivitas td {
+    color: #303A35;
+}
+
+.detail-aktivitas a {
+    color: #286344;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.detail-aktivitas a:hover {
+    color: #174D35;
+    text-decoration: underline;
+}
+
+.detail-aktivitas .btn-verifikasi {
+    background: #174D35;
+    color: #F5E94D;
+    border-radius: 8px;
+    padding: 10px 18px;
+    text-decoration: none;
+}
+
+.detail-aktivitas .btn-verifikasi:hover {
+    background: #286344;
+    color: #FFFFFF;
+}
+
+.detail-aktivitas,
+.detail-aktivitas p,
+.detail-aktivitas span,
+.detail-aktivitas td,
+.detail-aktivitas th,
+.detail-aktivitas strong,
+.detail-aktivitas label {
+    color: #303A35 !important;
+}
+
+.detail-aktivitas h1,
+.detail-aktivitas h2,
+.detail-aktivitas h3,
+.detail-aktivitas h4 {
+    color: #174D35 !important;
+}
+
+.detail-aktivitas a:not(.btn-verifikasi) {
+    color: #286344 !important;
+}
+
+.detail-aktivitas .btn-verifikasi {
+    color: #F5E94D !important;
+}
+
+.detail-aktivitas table {
+    color: #303A35 !important;
+}
+
+.detail-aktivitas table th {
+    color: #174D35 !important;
+    background-color: #EAF1E9;
+}
+
+.detail-aktivitas table td {
+    color: #303A35 !important;
+    background-color: #F7F8F6;
+}
+
+.detail-aktivitas table tr th,
+.detail-aktivitas table tr td {
+    border-color: #DCE9DC;
+}
+
+.detail-aktivitas table td a {
+    color: #286344 !important;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.detail-aktivitas table td a:hover {
+    color: #174D35 !important;
+    text-decoration: underline;
+}
+
+.detail-aktivitas .status-badge {
+    color: #174D35 !important;
+}
+
+.form-penolakan {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    background: #EAF1E9;
+    border: 1px solid #C8DCCB;
+    border-radius: 14px;
+}
+
+.form-penolakan label {
+    color: #174D35;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-penolakan textarea {
+    width: 100%;
+    min-height: 110px;
+    padding: 12px 14px;
+    border: 1px solid #A8C69F;
+    border-radius: 10px;
+    background: #F7F8F6;
+    color: #303A35;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.form-penolakan textarea:focus {
+    border-color: #174D35;
+    box-shadow: 0 0 0 3px rgba(23, 77, 53, 0.10);
+}
+
+.form-penolakan textarea::placeholder {
+    color: #89968C;
+}
+
+.btn-tolak {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 9px;
+    background: #A33A3A;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-tolak:hover {
+    background: #842D2D;
+    transform: translateY(-1px);
+}
+
+.detail-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+}
+
+.detail-actions .form-penolakan {
+    width: 100%;
+    max-width: 100%;
+    flex: none;
+    box-sizing: border-box;
+}
+
+.form-penolakan textarea {
+    width: 100%;
+    box-sizing: border-box;
+}

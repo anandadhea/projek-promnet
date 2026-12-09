@@ -55,7 +55,7 @@ class AktivitasController extends Controller
     }
 
     // Menampilkan detail aktivitas
-    public function show($id)
+    public function show(int $id)
     {
         $aktivitas = Aktivitas::where('user_id', Auth::id())
             ->findOrFail($id);
@@ -64,7 +64,7 @@ class AktivitasController extends Controller
     }
 
     // Menampilkan form edit aktivitas
-    public function edit($id)
+    public function edit(int $id)
     {
         $aktivitas = Aktivitas::where('user_id', Auth::id())
             ->findOrFail($id);
@@ -73,7 +73,7 @@ class AktivitasController extends Controller
     }
 
     // Memperbarui aktivitas
-    public function update(Request $request, $id)
+    public function update(Request $request, int $id)
     {
         $aktivitas = Aktivitas::where('user_id', Auth::id())
             ->findOrFail($id);
@@ -96,6 +96,12 @@ class AktivitasController extends Controller
                 ->store('bukti-aktivitas', 'public');
         }
 
+        //jika aktivitas ditolak, kirim kembali untuk diverifikasi
+        if ($aktivitas->status === 'ditolak') {
+            $data['status'] = 'menunggu';
+            $data['alasan_penolakan'] = null;
+        }
+
         $aktivitas->update($data);
 
         return redirect()->route('mahasiswa.aktivitas.index')
@@ -103,7 +109,7 @@ class AktivitasController extends Controller
     }
 
     // Menghapus aktivitas
-    public function destroy($id)
+    public function destroy(int $id)
     {
         $aktivitas = Aktivitas::where('user_id', Auth::id())
             ->findOrFail($id);

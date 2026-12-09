@@ -53,7 +53,7 @@
                 Prestasi Saya
             </a>
 
-            <a href="{{ route('mahasiswa.catatan.index') }}">
+            <a href="{{ route('mahasiswa.catatan.index') }}" class="menu-link">
                 <span>📋</span>
                 Catatan Bimbingan
             </a>
@@ -124,6 +124,13 @@
             @endif
 
             <div class="activity-list-section">
+
+                @if($aktivitas->status === 'ditolak')
+                    <div class="alert-success" style="background: #FDECEC; color: #A33A3A; margin-bottom: 20px;">
+                        <strong>Aktivitas ini ditolak oleh Dosen PA.</strong>
+                            <p>Silakan perbaiki informasi atau bukti aktivitas, kemudian simpan perubahan untuk mengirimkannya kembali ke Dosen PA.</p>
+                    </div>
+                @endif
 
                 <div class="activity-list-heading">
                     <h2>Informasi Aktivitas</h2>

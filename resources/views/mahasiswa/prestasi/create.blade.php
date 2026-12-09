@@ -55,7 +55,7 @@
                     Portofolio
                 </a>
 
-                <a href="{{ route('mahasiswa.catatan.index') }}">
+                <a href="{{ route('mahasiswa.catatan.index') }}" class="menu-link">
                     <span>📋</span>
                  Catatan Bimbingan
                 </a>

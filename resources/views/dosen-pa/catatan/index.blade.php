@@ -19,9 +19,11 @@
 
         <nav class="sidebar-menu">
             <a href="{{ route('dosen-pa.dashboard') }}">🏡 Dashboard</a>
-            <a href="{{ route('dosen-pa.dashboard') }}#mahasiswa">👥 Mahasiswa Bimbingan</a>
-            <a href="{{ route('dosen-pa.dashboard') }}#aktivitas">📚 Monitoring Aktivitas</a>
-            <a href="{{ route('dosen-pa.dashboard') }}#verifikasi">📝 Verifikasi Aktivitas</a>
+            <a href="{{ route('dosen-pa.mahasiswa.index') }}">👥 Mahasiswa Bimbingan</a>
+            <a href="{{ route('dosen-pa.monitoring.index') }}">📚 Monitoring Aktivitas</a>
+            <a href="{{ route('dosen-pa.prestasi.index') }}">🏆 Monitoring Prestasi</a>
+            <a href="{{ route('dosen-pa.monitoring.index') }}">📝 Verifikasi Aktivitas</a>
+            <a href="{{ route('dosen-pa.catatan.index') }}" class="active">📋 Catatan Bimbingan</a>
             
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
