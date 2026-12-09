@@ -12,7 +12,7 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['name', 'email', 'password', 'role', 'dosen_pa_id'])]
+#[Fillable(['name', 'email', 'password', 'role', 'status', 'dosen_pa_id', 'kelompok_mabim_id'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -50,5 +50,9 @@ class User extends Authenticatable
     //relasi mahasiswa dengan prestasi
     public function prestasi(): HasMany {
         return $this->hasMany(Prestasi::class, 'user_id');
+    }
+
+    public function kelompokMabim(): BelongsTo {
+        return $this->belongsTo(KelompokMabim::class, 'kelompok_mabim_id');
     }
 }

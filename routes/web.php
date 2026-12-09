@@ -10,6 +10,7 @@ use App\Http\Controllers\PortofolioController;
 use App\Http\Controllers\DosenPaController;
 use App\Http\Controllers\CatatanBimbinganController;
 use App\Http\Controllers\MahasiswaCatatanController;
+use App\Http\Controllers\AdminController;
 
 Route::get('/login', [AuthController::class, 'showlogin'])->name('login');
 
@@ -151,8 +152,103 @@ Route::middleware(['auth', 'role:dosen-pa'])->group(function() {
 // Dashboard admin
 Route::middleware(['auth', 'role:admin'])->group(function() {
     Route::get('/admin/dashboard', function() {
-        return view('auth.admin');
+        $totalMahasiswa = \App\Models\User::where('role', 'mahasiswa')->count();
+
+        $totalDosen = \App\Models\User::where('role', 'dosen-pa')->count();
+
+        $totalPengguna = \App\Models\User::count();
+
+        $mahasiswaTerdaftar = \App\Models\User::where('role', 'mahasiswa')
+            ->whereNotNull('dosen_pa_id')
+            ->count();
+        
+            return view('admin.index', compact(
+                'totalMahasiswa',
+                'totalDosen',
+                'totalPengguna',
+                'mahasiswaTerdaftar'
+            ));
+
     })->name('admin.dashboard');
+
+    //kelola data mahasiswa
+    Route::get('/admin/mahasiswa', [AdminController::class, 'mahasiswa'])
+        ->name('admin.mahasiswa.index');
+
+    //form tambah mahasiswa
+    Route::get('/admin/mahasiswa/tambah', [AdminController::class, 'formTambahMahasiswa'])
+        ->name('admin.mahasiswa.create');
+
+    //simpan data mahasiswa
+    Route::post('/admin/mahasiswa', [AdminController::class, 'simpanMahasiswa'])
+        ->name('admin.mahasiswa.store');
+
+    //kelola data mahasiswa
+    Route::get('/admin/mahasiswa', [AdminController::class, 'mahasiswa'])
+        ->name('admin.mahasiswa.index');
+
+    Route::get('/admin/mahasiswa/tambah', [AdminController::class, 'formTambahMahasiswa'])
+        ->name('admin.mahasiswa.create');
+
+    Route::post('/admin/mahasiswa', [AdminController::class, 'simpanMahasiswa'])
+        ->name('admin.mahasiswa.store');
+
+    //edit data mahasiswa
+    Route::get('/admin/mahasiswa/{id}/edit', [AdminController::class, 'formEditMahasiswa'])
+        ->name('admin.mahasiswa.edit');
+
+    //update data mahasiswa
+    Route::put('/admin/mahasiswa/{id}', [AdminController::class, 'updateMahasiswa'])
+        ->name('admin.mahasiswa.update');
+
+    //hapus data mahasiswa
+    Route::delete('/admin/mahasiswa/{id}', [AdminController::class, 'hapusMahasiswa'])
+        ->name('admin.mahasiswa.destroy');
+
+    //kelola data dosen
+    Route::get('/admin/dosen', [AdminController::class, 'dosen'])
+        ->name('admin.dosen.index');
+
+    Route::get('/admin/dosen/tambah', [AdminController::class, 'formTambahDosen'])
+        ->name('admin.dosen.create');
+
+    Route::post('/admin/dosen', [AdminController::class, 'simpanDosen'])
+        ->name('admin.dosen.store');
+
+    Route::get('/admin/dosen/{id}/edit', [AdminController::class, 'formEditDosen'])
+        ->name('admin.dosen.edit');
+
+    Route::put('/admin/dosen/{id}', [AdminController::class, 'updateDosen'])
+        ->name('admin.dosen.update');
+
+    Route::delete('/admin/dosen/{id}', [AdminController::class, 'hapusDosen'])
+        ->name('admin.dosen.destroy');
+
+    //kelola akun pengguna
+    Route::get('/admin/akun', [AdminController::class, 'akunPengguna'])
+        ->name('admin.akun.index');
+
+    Route::put('/admin/akun/{id}/status', [AdminController::class, 'updateStatusAkun'])
+        ->name('admin.akun.status');
+
+    // Kelola Kelompok Mabim
+    Route::get('/admin/kelompok', [AdminController::class, 'kelompokMabim'])
+        ->name('admin.kelompok.index');
+
+    Route::get('/admin/kelompok/tambah', [AdminController::class, 'formTambahKelompok'])
+        ->name('admin.kelompok.create');
+
+    Route::post('/admin/kelompok', [AdminController::class, 'simpanKelompok'])
+        ->name('admin.kelompok.store');
+
+    Route::get('/admin/kelompok/{id}/edit', [AdminController::class, 'formEditKelompok'])
+        ->name('admin.kelompok.edit');
+
+    Route::put('/admin/kelompok/{id}', [AdminController::class, 'updateKelompok'])
+        ->name('admin.kelompok.update');
+
+    Route::delete('/admin/kelompok/{id}', [AdminController::class, 'hapusKelompok'])
+        ->name('admin.kelompok.destroy');
 });
 
 // Dashboard prodi

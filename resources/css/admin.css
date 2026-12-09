@@ -1,0 +1,324 @@
+@import './dosen-pa.css';
+
+.btn-tambah {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: #174D35;
+    color: #F5E94D;
+    text-decoration: none;
+    border: 1px solid #286344;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    box-shadow: 0 4px 10px rgba(23, 77, 53, 0.12);
+    transition: all 0.25s ease;
+}
+
+.btn-tambah:hover {
+    background: #F5E94D;
+    color: #174D35;
+    border-color: #F5E94D;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(23, 77, 53, 0.16);
+}
+
+
+/* ================================
+   FORM TAMBAH MAHASISWA
+================================ */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    color: #174D35;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #C8DCCB;
+    border-radius: 12px;
+    background: #F7F8F6;
+    color: #303A35;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #286344;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(40, 99, 68, 0.10);
+}
+
+.form-group input::placeholder {
+    color: #9AA99D;
+}
+
+.form-mahasiswa {
+    max-width: 760px;
+    padding: 30px;
+    background: #FFFFFF;
+    border: 1px solid #DCE9DC;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(23, 77, 53, 0.06);
+}
+
+.btn-simpan,
+.btn-batal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 155px;
+    height: 46px;
+    padding: 0 22px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-simpan {
+    background: #174D35;
+    color: #F5E94D;
+    border: 1px solid #174D35;
+    box-shadow: 0 4px 10px rgba(23, 77, 53, 0.13);
+}
+
+.btn-simpan:hover {
+    background: #286344;
+    border-color: #286344;
+    box-shadow: 0 6px 14px rgba(23, 77, 53, 0.18);
+    transform: translateY(-2px);
+}
+
+.btn-batal {
+    background: #EAF1E9;
+    color: #174D35;
+    border: 1px solid #C8DCCB;
+}
+
+.btn-batal:hover {
+    background: #DCE9DC;
+    border-color: #A8C69F;
+    transform: translateY(-2px);
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.form-actions .btn-simpan,
+.form-actions .btn-batal {
+    min-width: 155px;
+    height: 46px;
+    padding: 0 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.form-actions .btn-simpan {
+    background: #174D35;
+    color: #F5E94D;
+    border: 1px solid #174D35;
+}
+
+.form-actions .btn-simpan:hover {
+    background: #286344;
+    transform: translateY(-2px);
+}
+
+.form-actions .btn-batal {
+    background: #EAF1E9;
+    color: #174D35;
+    border: 1px solid #C8DCCB;
+}
+
+.form-actions .btn-batal:hover {
+    background: #DCE9DC;
+    transform: translateY(-2px);
+}
+
+.form-mahasiswa {
+    width: 100%;
+    max-width: none;
+    margin: 25px 0;
+    padding: 30px;
+    background: #F7F8F6;
+    border: 1px solid #C8DCCB;
+    border-radius: 18px;
+    box-sizing: border-box;
+}
+
+.form-mahasiswa .form-group {
+    margin-bottom: 22px;
+}
+
+.form-mahasiswa .form-group input,
+.form-mahasiswa .form-group select {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-start;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+@media (max-width: 600px) {
+    .form-mahasiswa {
+        padding: 20px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn-simpan,
+    .form-actions .btn-batal {
+        width: 100%;
+    }
+}
+
+.btn-edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 18px;
+    background: #EAF1E9;
+    color: #174D35;
+    border: 1px solid #C8DCCB;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.btn-edit:hover {
+    background: #174D35;
+    color: #F5E94D;
+}
+
+/* Tombol aksi pada tabel */
+.aksi-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.aksi-buttons form {
+    margin: 0;
+}
+
+.aksi-buttons .btn-edit,
+.aksi-buttons .btn-hapus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 74px;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.aksi-buttons .btn-hapus {
+    background: #FCE8E6;
+    color: #A83232;
+    border: 1px solid #E8B7B3;
+    transition: 0.2s ease;
+}
+
+.aksi-buttons .btn-hapus:hover {
+    background: #A83232;
+    color: #FFFFFF;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-aktif {
+    background: #DCE9DC;
+    color: #174D35;
+}
+
+.status-nonaktif {
+    background: #FCE4E4;
+    color: #A83232;
+}
+
+.table-container table td form {
+    margin: 0;
+}
+
+.table-container table td form .btn-hapus,
+.table-container table td form .btn-simpan {
+    border: none;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.table-container table td form .btn-hapus {
+    background: #FCE4E4;
+    color: #A83232;
+}
+
+.table-container table td form .btn-hapus:hover {
+    background: #A83232;
+    color: white;
+}
+
+.table-container table td form .btn-simpan {
+    background: #174D35;
+    color: #F5E94D;
+}
+
+.table-container table td form .btn-simpan:hover {
+    background: #286344;
+}
