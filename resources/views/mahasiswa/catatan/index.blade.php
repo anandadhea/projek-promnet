@@ -13,8 +13,10 @@
     <aside class="sidebar">
         <div class="sidebar-brand">
             <img src="{{ asset('images/logo-kemakom.png') }}" alt="Logo KMK">
-            <h2>SIMAP</h2>
-            <p>Sistem Informasi Mahasiswa</p>
+            <div>
+                <h2>SIMAP</h2>
+                <p>Sistem Informasi Mahasiswa</p>
+            </div>
         </div>
 
         <nav class="sidebar-menu">
@@ -67,16 +69,23 @@
 
         <header class="topbar">
             <div>
+                <p class="page-label">Halaman Mahasiswa</p>
                 <h2>Catatan Bimbingan</h2>
             </div>
 
-            <div class="topbar-user">
-                <div class="user-avatar">🎓</div>
-                <div>
-                    <strong>{{ Auth::user()->name }}</strong>
+            <div class="user-info">
+
+                <div class="user-text">
+                    <p>{{ Auth::user()->name }}</p>
                     <span>Mahasiswa</span>
                 </div>
+
+                <div class="user-avatar">
+                    {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                </div>
+
             </div>
+            
         </header>
 
         <section class="welcome-section">

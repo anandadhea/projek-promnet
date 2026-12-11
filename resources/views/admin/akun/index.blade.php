@@ -54,6 +54,15 @@
                 </p>
                 <h1>Kelola Akun Pengguna</h1>
             </div>
+
+            <div class="topbar-user">
+                <div class="user-avatar">🛠️</div>
+                <div>
+                    <strong>{{ Auth::user()->name }}</strong>
+                    <span>Administrator</span>
+                </div>
+            </div>
+            
         </header>
 
         <section class="content-section">

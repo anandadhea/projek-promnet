@@ -8,10 +8,12 @@
     <title>Login SIMAP</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite('resources/js/login.js')
 </head>
 <body>
 
     <div class="login-container">
+        <img src="{{ asset('images/background.png') }}"alt=""class="login-background">
         <div class="circuit-decoration circuit-left"></div>
         <div class="circuit-decoration circuit-right"></div>
 

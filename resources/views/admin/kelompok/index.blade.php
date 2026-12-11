@@ -12,9 +12,12 @@
 
     <aside class="sidebar">
         <div class="sidebar-logo">
-            <img src="{{ asset('gambar/logo-kmk.png') }}" alt="Logo KMK">
-            <h2>SIMAP</h2>
-            <p>Sistem Informasi Aktivitas Mahasiswa</p>
+            <img src="{{ asset('images/logo-kemakom.png') }}" alt="Logo Kemakom">
+
+            <div>
+                <h2>SIMAP</h2>
+                <p>Sistem Informasi Aktivitas Mahasiswa</p>
+            </div>
         </div>
 
         <nav class="sidebar-menu">
@@ -46,6 +49,14 @@
                     Sistem Informasi Pendataan dan Monitoring Aktivitas Mahasiswa
                 </p>
                 <h1>Kelompok Mabim</h1>
+            </div>
+
+            <div class="topbar-user">
+                <div class="user-avatar">🛠️</div>
+                <div>
+                    <strong>{{ Auth::user()->name }}</strong>
+                    <span>Administrator</span>
+                </div>
             </div>
         </header>
 

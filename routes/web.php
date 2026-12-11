@@ -11,6 +11,7 @@ use App\Http\Controllers\DosenPaController;
 use App\Http\Controllers\CatatanBimbinganController;
 use App\Http\Controllers\MahasiswaCatatanController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\ProdiController;
 
 Route::get('/login', [AuthController::class, 'showlogin'])->name('login');
 
@@ -252,10 +253,16 @@ Route::middleware(['auth', 'role:admin'])->group(function() {
 });
 
 // Dashboard prodi
-Route::middleware(['auth', 'role:prodi'])->group(function() {
-    Route::get('/prodi/dashboard', function() {
-        return view('auth.prodi');
-    })->name('prodi.dashboard');
+Route::middleware(['auth', 'role:prodi'])->group(function (){
+    Route::get('/prodi/dashboard', [ProdiController::class, 'index'])
+    ->name('prodi.dashboard');
+
+    //rekap aktivitas mahasiswa
+    Route::get('/prodi/rekap-aktivitas', [ProdiController::class, 'rekapAktivitas'])
+        ->name('prodi.rekap-aktivitas');
+
+    Route::get('/prodi/monitoring-keterlibatan', [ProdiController::class, 'monitoringKeterlibatan'])
+        ->name('prodi.monitoring-keterlibatan');
 });
 
 

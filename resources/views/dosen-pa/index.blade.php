@@ -41,6 +41,7 @@
     </aside>
 
     <main class="main-content">
+        
 
         @if(session('success'))
             <div class="success-alert" id="successAlert">

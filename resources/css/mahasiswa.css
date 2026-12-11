@@ -20,7 +20,12 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: var(--sage-green);
+    background:
+    linear-gradient(
+        rgba(23, 77, 53, 0.40),
+        rgba(23, 77, 53, 0.40)
+    ),
+    url('../images/background.png') center center / cover fixed no-repeat;
     color: var(--charcoal);
 }
 
@@ -37,7 +42,7 @@ button {
 .dashboard-container {
     display: flex;
     min-height: 100vh;
-    background: var(--sage-green);
+    background: transparent;
 }
 
 .sidebar {
@@ -262,17 +267,7 @@ button {
     min-width: 0;
     padding: 30px 38px;
     overflow: hidden;
-    background:
-        radial-gradient(
-            circle at 95% 5%,
-            rgba(168, 198, 159, 0.4),
-            transparent 27%
-        ),
-        linear-gradient(
-            135deg,
-            #DCE9DC,
-            #C8DCCB
-        );
+    background: transparent;
 }
 
 .main-content::before {
@@ -322,7 +317,8 @@ button {
 
 .page-label {
     margin-bottom: 5px;
-    color: var(--text-muted);
+    color: #F5E94D;
+    font-weight: 700;
     font-size: 12px;
 }
 
