@@ -53,15 +53,18 @@
                     Catatan Bimbingan
                 </a>
 
+            </nav>
+
+                <div class="sidebar-bottom">
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
-                    <button type="submit" class="menu-link logout-button">
+
+                    <button type="submit" class="logout-button">
                         <span>↪️</span>
                         Keluar
                     </button>
                 </form>
-
-            </nav>
+            </div>
     
     </aside>
 
@@ -142,12 +145,6 @@
             </div>
 
         </section>
-
-        <footer class="dashboard-footer">
-            <p>
-                © {{ date('Y') }} SIMAP — Sistem Informasi Pendataan dan Monitoring Aktivitas Mahasiswa
-            </p>
-        </footer>
 
     </main>
 </div>

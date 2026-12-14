@@ -55,18 +55,18 @@
                  Catatan Bimbingan
             </a>
 
+        </nav>
 
-            <div class="menu-logout">
+             <div class="sidebar-bottom">
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
+
                     <button type="submit" class="logout-button">
                         <span>↪️</span>
                         Keluar
                     </button>
                 </form>
             </div>
-
-        </nav>
 
     </aside>
 

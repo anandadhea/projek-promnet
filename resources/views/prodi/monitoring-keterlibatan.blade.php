@@ -34,10 +34,14 @@
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
                 <button type="submit" class="menu-link logout-button">
-                    🚪 Logout
+                     ↪️ Keluar
                 </button>
             </form>
         </nav>
+
+        <div class="sidebar-footer">
+            <p>SIMAP • KEMAKOM UPI</p>
+        </div>
 
     </aside>
 

@@ -24,12 +24,11 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 18px;
-    padding: 24px 20px;
-    background-color: #174D35;
+    gap: 20px;
+    padding: 30px 20px;
+    background: #174D35;
 }
 
-/* FOTO GEDUNG FMIPA */
 .login-background {
     position: absolute;
     inset: 0;
@@ -41,20 +40,36 @@ body {
     pointer-events: none;
 }
 
-/* LAPISAN HIJAU TRANSPARAN */
-.login-container::after {
+.login-container::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: rgba(12, 55, 36, 0.48);
+    background:
+        radial-gradient(circle at 50% 35%, rgba(40, 115, 76, .12), transparent 40%),
+        linear-gradient(120deg, rgba(12, 55, 36, .76), rgba(23, 77, 53, .55), rgba(12, 55, 36, .72));
     pointer-events: none;
 }
 
-/* IDENTITAS SIMAP */
+.login-container::after {
+    content: "";
+    position: absolute;
+    width: 580px;
+    height: 580px;
+    border: 1px solid rgba(245, 233, 77, .22);
+    border-radius: 50%;
+    right: -300px;
+    top: -280px;
+    box-shadow:
+        0 0 0 35px rgba(245, 233, 77, .035),
+        0 0 0 75px rgba(245, 233, 77, .025);
+    z-index: 1;
+    pointer-events: none;
+}
+
 .login-header {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     width: 100%;
     max-width: 760px;
     text-align: center;
@@ -64,66 +79,100 @@ body {
 
 .login-header img {
     display: block;
-    width: 88px;
-    height: 88px;
+    width: 105px;
+    height: 105px;
     object-fit: contain;
-    margin: 0 auto 5px;
-    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, .25));
+    margin: 10px auto 7px;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, .3));
 }
 
 .login-header h1 {
     font-family: 'Manrope', sans-serif;
-    font-size: clamp(44px, 5vw, 56px);
+    font-size: clamp(48px, 5vw, 62px);
     font-weight: 800;
-    letter-spacing: 2px;
+    letter-spacing: 4px;
     line-height: 1.1;
     color: #F5E94D;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
+    text-shadow: 0 5px 25px rgba(0, 0, 0, .16);
 }
 
 .login-header p {
     font-size: 14px;
-    line-height: 1.6;
-    color: rgba(247, 248, 246, .95);
+    line-height: 1.7;
+    color: rgba(247, 248, 246, .94);
 }
 
 .login-header p:last-child {
+    display: inline-block;
+    margin-top: 3px;
+    padding: 4px 13px;
     color: #F5E94D;
     font-weight: 700;
+    letter-spacing: .3px;
+    background: rgba(245, 233, 77, .09);
+    border: 1px solid rgba(245, 233, 77, .2);
+    border-radius: 30px;
 }
 
 /* FORM LOGIN */
 .login-form {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     width: 100%;
-    max-width: 450px;
-    padding: 29px 32px;
-    border: 1px solid rgba(255, 255, 255, .65);
-    border-radius: 24px;
-    background: rgba(250, 251, 248, .97);
+    max-width: 470px;
+    padding: 34px 36px 32px;
+    border: 1px solid rgba(255, 255, 255, .72);
+    border-radius: 25px;
+    background: linear-gradient(145deg, rgba(247, 248, 246, .98), rgba(226, 237, 227, .97));
     box-shadow:
-        0 25px 65px rgba(0, 0, 0, .25),
-        0 5px 18px rgba(0, 0, 0, .08);
+        0 30px 80px rgba(0, 0, 0, .28),
+        0 8px 25px rgba(0, 0, 0, .1),
+        inset 0 1px 0 rgba(255, 255, 255, .9);
     animation: appear .9s ease .12s both;
+}
+
+/* GARIS AKSEN FORM */
+.login-form::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 36px;
+    width: 65px;
+    height: 4px;
+    background: #F5E94D;
+    border-radius: 0 0 8px 8px;
+}
+
+.login-form::after {
+    content: "SIMAP • UPI";
+    position: absolute;
+    top: 37px;
+    right: 36px;
+    color: #8A9C8D;
+    font-family: 'Manrope', sans-serif;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
 }
 
 .login-form h2 {
     font-family: 'Manrope', sans-serif;
-    font-size: 23px;
+    font-size: 24px;
     font-weight: 800;
     color: #174D35;
     margin-bottom: 7px;
 }
 
 .login-form > p {
-    color: #818981;
+    color: #748078;
     font-size: 13px;
-    margin-bottom: 22px;
+    margin-bottom: 26px;
 }
 
+/* INPUT */
 .form-group {
-    margin-bottom: 16px;
+    margin-bottom: 18px;
 }
 
 .form-group label {
@@ -131,17 +180,17 @@ body {
     font-size: 13px;
     font-weight: 700;
     color: #303A35;
-    margin-bottom: 8px;
+    margin-bottom: 9px;
 }
 
 .form-group input {
     width: 100%;
-    height: 47px;
-    padding: 0 15px;
-    border: 1px solid #DCE3DC;
-    border-radius: 11px;
+    height: 50px;
+    padding: 0 16px;
+    border: 1px solid #D2DED3;
+    border-radius: 12px;
     outline: none;
-    background: #FFFFFF;
+    background: rgba(255, 255, 255, .78);
     color: #303A35;
     font-family: 'DM Sans', sans-serif;
     font-size: 14px;
@@ -154,7 +203,8 @@ body {
 
 .form-group input:focus {
     border-color: #43845C;
-    box-shadow: 0 0 0 4px rgba(67, 132, 92, .12);
+    background: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(67, 132, 92, .13);
 }
 
 /* PASSWORD */
@@ -180,46 +230,58 @@ body {
     cursor: pointer;
 }
 
+.password-container button:hover {
+    color: #174D35;
+}
+
 /* TOMBOL MASUK */
 .login-form form > button {
+    position: relative;
+    overflow: hidden;
     width: 100%;
-    height: 48px;
+    height: 51px;
     margin-top: 5px;
     border: none;
-    border-radius: 11px;
+    border-radius: 12px;
     background: linear-gradient(110deg, #174D35, #28734C);
     color: #FFFFFF;
     font-family: 'Manrope', sans-serif;
     font-size: 14px;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 7px 18px rgba(23, 77, 53, .2);
+    box-shadow: 0 8px 20px rgba(23, 77, 53, .22);
     transition: .3s ease;
 }
 
 .login-form form > button:hover {
     transform: translateY(-2px);
     background: linear-gradient(110deg, #236344, #39865A);
-    box-shadow: 0 10px 22px rgba(23, 77, 53, .27);
+    box-shadow: 0 12px 25px rgba(23, 77, 53, .3);
+}
+
+.login-form form > button:active {
+    transform: translateY(0);
 }
 
 /* PESAN ERROR */
 .error-message {
     margin-top: 14px;
-    padding: 11px 13px;
-    border-radius: 9px;
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
     background: #FCE8E6;
+    border: 1px solid #F2C8C4;
     color: #A52A2A;
     font-size: 12px;
 }
 
-/* ORNAMEN SIRKUIT KOMPUTER */
+/* ORNAMEN SIRKUIT */
 .circuit-decoration {
     position: absolute;
     top: 17%;
-    width: 230px;
+    width: 240px;
     height: 66%;
-    opacity: .22;
+    opacity: .3;
     pointer-events: none;
     z-index: 2;
 
@@ -265,17 +327,17 @@ body {
 /* RESPONSIVE */
 @media (max-width: 600px) {
     .login-container {
-        gap: 18px;
+        gap: 20px;
         padding: 25px 18px;
     }
 
     .login-header img {
-        width: 76px;
-        height: 76px;
+        width: 70px;
+        height: 70px;
     }
 
     .login-header h1 {
-        font-size: 43px;
+        font-size: 45px;
     }
 
     .login-header p {
@@ -283,17 +345,26 @@ body {
     }
 
     .login-form {
-        padding: 27px 23px;
-        border-radius: 20px;
+        padding: 31px 23px 26px;
+        border-radius: 21px;
+    }
+
+    .login-form::after {
+        top: 35px;
+        right: 23px;
+        font-size: 8px;
+    }
+
+    .login-form h2 {
+        font-size: 21px;
     }
 
     .circuit-decoration {
         width: 100px;
-        opacity: .09;
+        opacity: .12;
     }
 }
 
-/* LAYAR DENGAN TINGGI TERBATAS */
 @media (max-height: 850px) and (min-width: 601px) {
     .login-container {
         gap: 13px;
@@ -302,10 +373,9 @@ body {
     }
 
     .login-header img {
-        width: 76px;
-        height: 76px;
-        margin-bottom: 3px;
-    }
+    width: 90px;
+    height: 90px;
+}
 
     .login-header h1 {
         font-size: 48px;
@@ -313,7 +383,7 @@ body {
     }
 
     .login-form {
-        padding-top: 25px;
-        padding-bottom: 25px;
+        padding-top: 29px;
+        padding-bottom: 27px;
     }
 }

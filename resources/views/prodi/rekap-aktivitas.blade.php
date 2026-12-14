@@ -27,9 +27,13 @@
 
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
-                <button type="submit" class="menu-link logout-button">🚪 Logout</button>
+                <button type="submit" class="menu-link logout-button"> ↪️ Keluar </button>
             </form>
         </nav>
+
+        <div class="sidebar-footer">
+            <p>SIMAP • KEMAKOM UPI</p>
+        </div>
     </aside>
 
     <main class="main-content">
@@ -66,6 +70,7 @@
                         <tr>
                             <th>No.</th>
                             <th>Nama Mahasiswa</th>
+                            <th>Dosen PA</th>
                             <th>Nama Aktivitas</th>
                             <th>Kategori</th>
                             <th>Tingkat</th>
@@ -79,6 +84,7 @@
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
                                 <td>{{ $item->mahasiswa->name ?? '-' }}</td>
+                                <td>{{ $item->mahasiswa->dosenPa->name ?? '-' }}</td>
                                 <td>{{ $item->nama_aktivitas }}</td>
                                 <td>{{ $item->kategori }}</td>
                                 <td>{{ $item->tingkat }}</td>

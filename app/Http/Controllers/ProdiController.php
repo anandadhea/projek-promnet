@@ -42,7 +42,7 @@ class ProdiController extends Controller
     // Rekap Aktivitas Mahasiswa
     public function rekapAktivitas()
     {
-        $aktivitas = Aktivitas::with('mahasiswa')
+        $aktivitas = Aktivitas::with('mahasiswa.dosenPa')
             ->latest()
             ->get();
 
