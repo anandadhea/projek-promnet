@@ -270,13 +270,15 @@ body {
 
 .summary-section {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 15px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
     margin-bottom: 30px;
 }
 
 .summary-card {
-    grid-column: span 2;
+    grid-column: span 1;
+    width: 100%;
+    box-sizing: border-box;
     background: #DCE9DC;
     border: 1px solid #C8DCC8;
     border-radius: 16px;
@@ -289,49 +291,20 @@ body {
     animation: fadeUp .7s ease both;
 }
 
-.summary-card:nth-child(1),
-.summary-card:nth-child(2) {
-    grid-column: span 3;
+.summary-card:nth-child(1) {
+    background: #DCE9DC;
 }
 
-.summary-card:nth-child(3) {
-    grid-column: span 2;
+.summary-card:nth-child(2) {
     background: #E5EBD7;
 }
 
-.summary-card:nth-child(4) {
-    grid-column: span 2;
+.summary-card:nth-child(3) {
     background: #D4E5D8;
 }
 
-.summary-card:nth-child(5) {
-    grid-column: span 2;
-    background: #F0EFCF;
-}
-
-.summary-card:nth-child(1) {
-    animation-delay: .15s;
-}
-
-.summary-card:nth-child(2) {
-    animation-delay: .22s;
-}
-
-.summary-card:nth-child(3) {
-    animation-delay: .29s;
-}
-
 .summary-card:nth-child(4) {
-    animation-delay: .36s;
-}
-
-.summary-card:nth-child(5) {
-    animation-delay: .43s;
-}
-
-.summary-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 25px rgba(23,77,53,.09);
+    background: #F0EFCF;
 }
 
 .summary-icon {
@@ -1187,4 +1160,15 @@ tbody tr:hover {
 .form-penolakan textarea {
     width: 100%;
     box-sizing: border-box;
+}
+
+.table-container td a {
+    color: #F7F8F6 !important;
+    text-decoration: none !important;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.table-container td a:hover {
+    color: #F5E94D !important;
 }

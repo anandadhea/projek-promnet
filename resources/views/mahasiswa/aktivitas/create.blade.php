@@ -49,7 +49,7 @@
                     Prestasi Saya
                 </a>
 
-                <a href="{{ route('mahasiswa.catatan.index') }}">
+                <a href="{{ route('mahasiswa.catatan.index') }}" class="menu-link">
                     <span>📋</span>
                     Catatan Bimbingan
                 </a>
@@ -77,7 +77,7 @@
                     <h2>Tambah Aktivitas</h2>
                 </div>
 
-                <div class="userr-info">
+                <div class="user-info">
 
                     <div class="user-text">
                         <p>{{ Auth::user()->name }}</p>
